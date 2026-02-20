@@ -1,0 +1,122 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id               String   @id @default(uuid())
+  email            String   @unique
+  passwordHash     String
+  displayName      String
+  role             String   @default("USER") // USER | ADMIN
+  flammesBalance   Int      @default(0)
+  createdAt        DateTime @default(now())
+  keys             Key[]
+  taps             Tap[]
+  transactions     FlammesTransaction[]
+  seals            Seal[]
+  redemptions      Redemption[]
+  posts            Post[]
+  comments         Comment[]
+}
+
+model Key {
+  id             String   @id @default(uuid())
+  keyPublicId    String   @unique
+  claimCodeHash  String
+  status         String   @default("UNCLAIMED") // UNCLAIMED | CLAIMED | REVOKED
+  ownerUserId    String?
+  owner          User?    @relation(fields: [ownerUserId], references: [id])
+  claimedAt      DateTime?
+  taps           Tap[]
+}
+
+model Tap {
+  id             String   @id @default(uuid())
+  keyId          String
+  key            Key      @relation(fields: [keyId], references: [id])
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  type           String   // DAILY_TAP | EVENT_CHECKIN | REWARD | OTHER
+  pointsAwarded  Int
+  meta           String?  // JSON
+  createdAt      DateTime @default(now())
+}
+
+model FlammesTransaction {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  amount         Int
+  reason         String
+  refType        String?
+  refId          String?
+  createdAt      DateTime @default(now())
+}
+
+model Seal {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  eventId        String?
+  event          Event?   @relation(fields: [eventId], references: [id])
+  label          String
+  createdAt      DateTime @default(now())
+}
+
+model Advantage {
+  id             String   @id @default(uuid())
+  title          String   @unique
+  description    String
+  costFlammes    Int
+  status         String   @default("ACTIVE") // ACTIVE | INACTIVE
+  createdAt      DateTime @default(now())
+  redemptions    Redemption[]
+}
+
+model Redemption {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  advantageId    String
+  advantage      Advantage @relation(fields: [advantageId], references: [id])
+  status         String   @default("CREATED") // CREATED | USED | EXPIRED
+  code           String   @unique
+  createdAt      DateTime @default(now())
+  usedAt         DateTime?
+}
+
+model Event {
+  id             String   @id @default(uuid())
+  title          String   @unique
+  city           String
+  venue          String
+  startsAt       DateTime
+  posterUrl      String?
+  pointsAward    Int
+  createdAt      DateTime @default(now())
+  seals          Seal[]
+}
+
+model Post {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  content        String
+  createdAt      DateTime @default(now())
+  comments       Comment[]
+}
+
+model Comment {
+  id             String   @id @default(uuid())
+  postId         String
+  post           Post     @relation(fields: [postId], references: [id])
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  content        String
+  createdAt      DateTime @default(now())
+}

@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Marginal Key",
+    "slug": "marginal-key",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000033"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.marginal.key",
+      "infoPlist": {
+        "NFCReaderUsageDescription": "We need to use NFC to scan your Marginal Key."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000033"
+      },
+      "package": "com.marginal.key",
+      "permissions": [
+        "android.permission.NFC"
+      ]
+    },
+    "plugins": [
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "We need to use NFC to scan your Marginal Key."
+        }
+      ]
+    ]
+  }
+}

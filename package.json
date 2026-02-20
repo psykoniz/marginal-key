@@ -1,0 +1,17 @@
+{
+  "name": "marginal-key",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run setup && npm run start:api",
+    "setup": "npm run prisma:generate --workspace=@marginal/api && npm run prisma:push --workspace=@marginal/api && npm run prisma:seed --workspace=@marginal/api && npm run build --workspace=@marginal/admin && npm run build:web --workspace=@marginal/mobile",
+    "build": "npm run setup",
+    "lint": "echo 'No lint script configured'",
+    "start:api": "npm run dev --workspace=@marginal/api"
+  }
+}
