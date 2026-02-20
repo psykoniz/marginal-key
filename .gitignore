@@ -11,3 +11,7 @@ apps/mobile/.expo/
 apps/mobile/dist-ios-check/
 *.db
 *.db-journal
+.api-run/
+.gemini/
+*.tsbuildinfo
+.turbo/

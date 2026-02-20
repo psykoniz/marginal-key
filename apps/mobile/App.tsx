@@ -21,6 +21,8 @@ import Confirmation from './src/screens/Confirmation';
 import Events from './src/screens/Events';
 import EventDetail from './src/screens/EventDetail';
 
+import Balance from './src/screens/Balance';
+
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -39,6 +41,7 @@ export default function App() {
         <Stack.Screen name="NfcRead" component={NfcRead} />
         <Stack.Screen name="TapSuccess" component={TapSuccess} />
         <Stack.Screen name="History" component={History} />
+        <Stack.Screen name="Balance" component={Balance} />
         <Stack.Screen name="MyKey" component={MyKey} />
         <Stack.Screen name="Advantages" component={Advantages} />
         <Stack.Screen name="AdvantageDetail" component={AdvantageDetail} />

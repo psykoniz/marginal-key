@@ -1,5 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle, StyleProp, ActivityIndicator } from 'react-native';
+import { Theme } from '../theme';
 
 interface Props {
   title: string;
@@ -12,14 +13,14 @@ interface Props {
 
 export default function PillButton({ title, onPress, style, textStyle, loading, disabled }: Props) {
   return (
-    <TouchableOpacity 
-      style={[styles.button, disabled && styles.disabled, style]} 
+    <TouchableOpacity
+      style={[styles.button, disabled && styles.disabled, style]}
       onPress={onPress}
       disabled={disabled || loading}
       activeOpacity={0.8}
     >
       {loading ? (
-        <ActivityIndicator color="#000033" />
+        <ActivityIndicator color={Theme.colors.textDark} />
       ) : (
         <Text style={[styles.text, textStyle]}>{title}</Text>
       )}
@@ -29,21 +30,23 @@ export default function PillButton({ title, onPress, style, textStyle, loading, 
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: '#F5F5F5', // Off-white
-    paddingVertical: 16,
+    backgroundColor: Theme.colors.primary,
+    paddingVertical: 14,
     paddingHorizontal: 32,
-    borderRadius: 9999, // Pill shape
+    borderRadius: 9999,
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
+    // Subtle shadow if needed
   },
   disabled: {
     opacity: 0.5,
   },
   text: {
-    color: '#000033', // Dark text inside
+    color: Theme.colors.textDark,
     fontSize: 14,
     fontWeight: '700',
-    letterSpacing: 1,
+    letterSpacing: Theme.fonts.letterSpacing,
+    textTransform: 'uppercase',
   },
 });

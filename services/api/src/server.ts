@@ -71,7 +71,7 @@ app.post('/api/keys/claim', authenticate, async (req: any, res: any) => {
       where: { claimCodeHash: data.claimCode, status: 'UNCLAIMED' }
     });
     if (!key) return res.status(404).json({ error: 'Invalid or already claimed code' });
-    
+
     await prisma.key.update({
       where: { id: key.id },
       data: { status: 'CLAIMED', ownerUserId: req.user.id, claimedAt: new Date() }
@@ -104,7 +104,7 @@ app.post('/api/tap', authenticate, async (req: any, res: any) => {
     }
 
     const points = 10;
-    
+
     await prisma.$transaction([
       prisma.tap.create({
         data: { keyId: key.id, userId: req.user.id, type: 'DAILY_TAP', pointsAwarded: points }
@@ -175,7 +175,7 @@ app.post('/api/events/:id/checkin', authenticate, requireAdmin, async (req: any,
   try {
     const { keyPublicId } = req.body;
     const eventId = req.params.id;
-    
+
     const key = await prisma.key.findUnique({ where: { keyPublicId } });
     if (!key || !key.ownerUserId) return res.status(404).json({ error: 'Key not found or unclaimed' });
 
@@ -208,11 +208,70 @@ app.post('/api/events/:id/checkin', authenticate, requireAdmin, async (req: any,
 });
 
 app.get('/api/me', authenticate, async (req: any, res: any) => {
-  const user = await prisma.user.findUnique({ 
+  const user = await prisma.user.findUnique({
     where: { id: req.user.id },
     include: { seals: true, redemptions: { include: { advantage: true } } }
   });
   res.json(user);
+});
+
+// --- Admin Management Routes ---
+
+app.get('/api/admin/stats', authenticate, requireAdmin, async (req: any, res: any) => {
+  const [userCount, keyCount, tapCount] = await Promise.all([
+    prisma.user.count(),
+    prisma.key.count({ where: { status: 'CLAIMED' } }),
+    prisma.tap.count()
+  ]);
+  res.json({ userCount, keyCount, tapCount });
+});
+
+app.get('/api/admin/users', authenticate, requireAdmin, async (req: any, res: any) => {
+  const users = await prisma.user.findMany({
+    include: { keys: true },
+    orderBy: { createdAt: 'desc' }
+  });
+  res.json(users);
+});
+
+app.get('/api/admin/keys', authenticate, requireAdmin, async (req: any, res: any) => {
+  const keys = await prisma.key.findMany({
+    include: { owner: true }
+  });
+  res.json(keys);
+});
+
+app.post('/api/admin/keys', authenticate, requireAdmin, async (req: any, res: any) => {
+  try {
+    const { keyPublicId, claimCode } = req.body;
+    const key = await prisma.key.create({
+      data: { keyPublicId, claimCodeHash: claimCode }
+    });
+    res.json(key);
+  } catch (e: any) {
+    res.status(400).json({ error: e.message });
+  }
+});
+
+app.post('/api/admin/redemptions/validate', authenticate, requireAdmin, async (req: any, res: any) => {
+  try {
+    const { code } = req.body;
+    const redemption = await prisma.redemption.findUnique({
+      where: { code },
+      include: { user: true, advantage: true }
+    });
+    if (!redemption) return res.status(404).json({ error: 'Code invalide' });
+    if (redemption.status === 'USED') return res.status(400).json({ error: 'Déjà utilisé' });
+
+    const updated = await prisma.redemption.update({
+      where: { id: redemption.id },
+      data: { status: 'USED', usedAt: new Date() },
+      include: { user: true, advantage: true }
+    });
+    res.json({ success: true, redemption: updated });
+  } catch (e: any) {
+    res.status(400).json({ error: e.message });
+  }
 });
 
 // Serve Admin App
