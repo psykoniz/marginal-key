@@ -4,10 +4,10 @@
     "slug": "marginal-key",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo-a.png",
     "userInterfaceStyle": "dark",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/logo-b.png",
       "resizeMode": "contain",
       "backgroundColor": "#000033"
     },
@@ -23,7 +23,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/logo-a.png",
         "backgroundColor": "#000033"
       },
       "package": "com.marginal.key",

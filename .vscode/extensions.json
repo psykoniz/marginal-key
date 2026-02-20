@@ -1,0 +1,19 @@
+{
+    "recommendations": [
+        // === API (Express + Prisma) ===
+        "Prisma.prisma",
+        "rangav.vscode-thunder-client",
+        "humao.rest-client",
+        "mikestead.dotenv",
+        // === Mobile (Expo + React Native) ===
+        "expo.vscode-expo-tools",
+        "msjsdiag.vscode-react-native",
+        // === TypeScript / Qualité de code ===
+        "dbaeumer.vscode-eslint",
+        "usernamehw.errorlens",
+        "esbenp.prettier-vscode",
+        // === Général ===
+        "eamodio.gitlens",
+        "bradlc.vscode-tailwindcss"
+    ]
+}

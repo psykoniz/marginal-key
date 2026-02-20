@@ -22,7 +22,7 @@ export default function Register({ navigation }: any) {
         method: 'POST',
         body: JSON.stringify({ email, password, displayName })
       });
-      setAuth(data.token, data.user);
+      await setAuth(data.token, data.user);
       navigation.replace('Hub');
     } catch (e: any) {
       Alert.alert('Erreur', e.message);
@@ -35,33 +35,33 @@ export default function Register({ navigation }: any) {
     <ScreenContainer style={styles.container}>
       <View style={styles.content}>
         <Text style={styles.title}>M'INSCRIRE</Text>
-        
+
         <View style={styles.form}>
-          <TextInputField 
-            placeholder="pseudo" 
-            value={displayName} 
-            onChangeText={setDisplayName} 
+          <TextInputField
+            placeholder="pseudo"
+            value={displayName}
+            onChangeText={setDisplayName}
           />
-          <TextInputField 
-            placeholder="email" 
-            value={email} 
-            onChangeText={setEmail} 
+          <TextInputField
+            placeholder="email"
+            value={email}
+            onChangeText={setEmail}
             keyboardType="email-address"
             autoCapitalize="none"
           />
-          <TextInputField 
-            placeholder="mot de passe" 
-            value={password} 
-            onChangeText={setPassword} 
-            secureTextEntry 
+          <TextInputField
+            placeholder="mot de passe"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
           />
         </View>
       </View>
-      
+
       <View style={styles.footer}>
-        <PillButton 
-          title="SUIVANT" 
-          onPress={handleRegister} 
+        <PillButton
+          title="SUIVANT"
+          onPress={handleRegister}
           loading={loading}
         />
         <TouchableOpacity onPress={() => navigation.navigate('Login')} style={styles.loginLink}>

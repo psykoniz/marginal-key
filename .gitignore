@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+.expo/
+apps/mobile/.expo/
+apps/mobile/dist-ios-check/
+*.db
+*.db-journal

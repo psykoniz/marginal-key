@@ -21,7 +21,7 @@ export default function Login({ navigation }: any) {
         method: 'POST',
         body: JSON.stringify({ email, password })
       });
-      setAuth(data.token, data.user);
+      await setAuth(data.token, data.user);
       navigation.replace('Hub');
     } catch (e: any) {
       Alert.alert('Erreur', e.message);
@@ -34,32 +34,32 @@ export default function Login({ navigation }: any) {
     <ScreenContainer style={styles.container}>
       <View style={styles.content}>
         <Text style={styles.title}>SE CONNECTER</Text>
-        
+
         <View style={styles.form}>
-          <TextInputField 
-            placeholder="email" 
-            value={email} 
-            onChangeText={setEmail} 
+          <TextInputField
+            placeholder="email"
+            value={email}
+            onChangeText={setEmail}
             keyboardType="email-address"
             autoCapitalize="none"
           />
-          <TextInputField 
-            placeholder="mot de passe" 
-            value={password} 
-            onChangeText={setPassword} 
-            secureTextEntry 
+          <TextInputField
+            placeholder="mot de passe"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
           />
-          
+
           <TouchableOpacity onPress={() => navigation.navigate('ForgotPassword')}>
             <Text style={styles.forgotText}>Mot de passe oublié ?</Text>
           </TouchableOpacity>
         </View>
       </View>
-      
+
       <View style={styles.footer}>
-        <PillButton 
-          title="SE CONNECTER" 
-          onPress={handleLogin} 
+        <PillButton
+          title="SE CONNECTER"
+          onPress={handleLogin}
           loading={loading}
         />
         <TouchableOpacity onPress={() => navigation.navigate('Register')} style={styles.registerLink}>

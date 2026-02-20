@@ -7,10 +7,16 @@ import { useAuthStore } from '../store';
 
 let NfcManager: any = null;
 let NfcTech: any = null;
+let nfcNativeAvailable = false;
 if (Platform.OS !== 'web') {
-  const nfc = require('react-native-nfc-manager');
-  NfcManager = nfc.default;
-  NfcTech = nfc.NfcTech;
+  try {
+    const nfc = require('react-native-nfc-manager');
+    NfcManager = nfc.default;
+    NfcTech = nfc.NfcTech;
+    nfcNativeAvailable = true;
+  } catch {
+    nfcNativeAvailable = false;
+  }
 }
 
 export default function NfcRead({ navigation }: any) {
@@ -27,7 +33,13 @@ export default function NfcRead({ navigation }: any) {
   }, []);
 
   const startNfc = async () => {
-    if (Platform.OS === 'web' || !NfcManager) {
+    if (Platform.OS === 'web' || !nfcNativeAvailable || !NfcManager || !NfcTech) {
+      if (Platform.OS !== 'web') {
+        Alert.alert(
+          'Info',
+          "Le scan NFC reel n'est pas disponible dans Expo Go. Utilisez Simuler Tap ou un development build."
+        );
+      }
       setScanning(false);
       return;
     }
@@ -87,7 +99,7 @@ export default function NfcRead({ navigation }: any) {
           style={styles.cancelBtn}
         />
         <TouchableOpacity onPress={simulateTap} style={styles.simBtn}>
-          <Text style={styles.simText}>Simuler Tap (Web/Emulator)</Text>
+          <Text style={styles.simText}>Simuler Tap (Web/Emulator/Expo Go)</Text>
         </TouchableOpacity>
       </View>
     </ScreenContainer>

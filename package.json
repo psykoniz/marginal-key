@@ -11,6 +11,10 @@
     "dev": "npm run setup && npm run start:api",
     "setup": "npm run prisma:generate --workspace=@marginal/api && npm run prisma:push --workspace=@marginal/api && npm run prisma:seed --workspace=@marginal/api && npm run build --workspace=@marginal/admin && npm run build:web --workspace=@marginal/mobile",
     "build": "npm run setup",
+    "postinstall": "npm run fix:expo-windows-path",
+    "fix:expo-windows-path": "node scripts/fix-expo-windows-path.js",
+    "check:expo-windows-path": "node scripts/fix-expo-windows-path.js --check",
+    "check:critical": "npm run typecheck --workspace=@marginal/api && npm run typecheck --workspace=@marginal/mobile && npm run check:expo-windows-path && npm run check:bundle:ios --workspace=@marginal/mobile",
     "lint": "echo 'No lint script configured'",
     "start:api": "npm run dev --workspace=@marginal/api"
   }
