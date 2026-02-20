@@ -152,7 +152,7 @@ app.post('/api/redemptions', authenticate, async (req: any, res: any) => {
         data: { userId: req.user.id, advantageId, code }
       }),
       prisma.flammesTransaction.create({
-        data: { userId: req.user.id, amount: -advantage.costFlammes, reason: \`Redeemed \${advantage.title}\` }
+        data: { userId: req.user.id, amount: -advantage.costFlammes, reason: `Redeemed ${advantage.title}` }
       }),
       prisma.user.update({
         where: { id: req.user.id },
@@ -187,13 +187,13 @@ app.post('/api/events/:id/checkin', authenticate, requireAdmin, async (req: any,
 
     await prisma.$transaction([
       prisma.seal.create({
-        data: { userId: key.ownerUserId, eventId, label: \`Checked in to \${event.title}\` }
+        data: { userId: key.ownerUserId, eventId, label: `Checked in to ${event.title}` }
       }),
       prisma.tap.create({
         data: { keyId: key.id, userId: key.ownerUserId, type: 'EVENT_CHECKIN', pointsAwarded: event.pointsAward }
       }),
       prisma.flammesTransaction.create({
-        data: { userId: key.ownerUserId, amount: event.pointsAward, reason: \`Event check-in: \${event.title}\` }
+        data: { userId: key.ownerUserId, amount: event.pointsAward, reason: `Event check-in: ${event.title}` }
       }),
       prisma.user.update({
         where: { id: key.ownerUserId },
