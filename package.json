@@ -11,12 +11,13 @@
     "setup": "npm run prisma:generate --workspace=@marginal/api && npm run prisma:push --workspace=@marginal/api && npm run prisma:seed --workspace=@marginal/api",
     "dev:api": "npm run dev --workspace=@marginal/api",
     "dev:admin": "npm run dev --workspace=@marginal/admin",
+    "dev:mobile": "npm start --workspace=@marginal/mobile",
     "build:admin": "npm run build --workspace=@marginal/admin",
     "build:mobile-web": "npm run build:web --workspace=@marginal/mobile",
     "build": "npm run setup && npm run build:admin && npm run build:mobile-web",
     "check:critical": "npm run typecheck --workspace=@marginal/api && npm run typecheck --workspace=@marginal/mobile && npm run check:expo-windows-path && npm run check:bundle:ios --workspace=@marginal/mobile",
-    "postinstall": "npm run fix:expo-windows-path",
     "fix:expo-windows-path": "node scripts/fix-expo-windows-path.js",
-    "check:expo-windows-path": "node scripts/fix-expo-windows-path.js --check"
+    "check:expo-windows-path": "node scripts/fix-expo-windows-path.js --check",
+    "postinstall": "npm run fix:expo-windows-path"
   }
 }
